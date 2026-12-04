@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Bug fix: [#132](https://github.com/harryfei/which-rs/issues/132) A relative query ending in `/` or `/.` no longer resolves to a regular file; the trailing separator is preserved when making the path absolute.
+- Bug fix: `which_re` and `which_re_in` no longer return non-executable files or directories, a check lost in 8.0.0.
 
 ## 8.0.6
 

@@ -399,7 +399,10 @@ impl<TSys: Sys, B: Borrow<Regex>, F: NonFatalErrorHandler> Iterator
                     Some(Ok(path)) => {
                         if let Some(unicode_file_name) = path.file_name().to_str() {
                             if self.re.borrow().is_match(unicode_file_name) {
-                                return Some(path.path());
+                                let path = path.path();
+                                if is_valid(&self.sys, &path, &mut self.nonfatal_error_handler) {
+                                    return Some(path);
+                                }
                             } else {
                                 #[cfg(feature = "tracing")]
                                 tracing::debug!("regex filtered out {}", unicode_file_name);

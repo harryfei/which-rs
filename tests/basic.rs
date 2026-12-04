@@ -237,6 +237,27 @@ mod real_sys {
 
     #[test]
     #[cfg(all(unix, feature = "regex"))]
+    fn test_which_re_in_non_executable() {
+        // Shouldn't return non-executable files or directories.
+        let f = TestFixture::new();
+        let bin = f.mk_bin("a/bin_0", "").unwrap();
+        f.touch("a/bin_1", "").unwrap();
+        fs::create_dir(f.tempdir.path().join("b/bin_2")).unwrap();
+        std::os::unix::fs::symlink(&bin, f.tempdir.path().join("c/bin_3")).unwrap();
+        let re = Regex::new(r"bin_\d").unwrap();
+
+        let result: Vec<PathBuf> = which::which_re_in(re, Some(f.paths)).unwrap().collect();
+
+        let temp = f.tempdir;
+
+        assert_eq!(
+            result,
+            vec![temp.path().join("a/bin_0"), temp.path().join("c/bin_3")]
+        )
+    }
+
+    #[test]
+    #[cfg(all(unix, feature = "regex"))]
     fn test_which_re_accepts_owned_and_borrow() {
         which::which_re(Regex::new(r".").unwrap())
             .unwrap()
