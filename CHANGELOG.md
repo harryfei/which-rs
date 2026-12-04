@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## Unreleased
+## 8.0.7
 
 - Bug fix: [#132](https://github.com/harryfei/which-rs/issues/132) A relative query ending in `/` or `/.` no longer resolves to a regular file; the trailing separator is preserved when making the path absolute.
   Thanks [@ARAYN7011](https://github.com/ARAYN7011) for your contribution!
